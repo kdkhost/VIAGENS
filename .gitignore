@@ -63,8 +63,11 @@ backend/database/*.sqlite-shm
 backend/database/*.sqlite-wal
 *.sql.backup
 
-# Graphify cache
-graphify-out/cache/
+# Graphify
+graphify-out/
+
+# ZIP files
+VIAGENS.zip
 
 # Composer and npm lock files (optional; uncomment if needed)
 # composer.lock
