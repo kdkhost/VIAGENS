@@ -1,0 +1,19 @@
+{
+  "name": "Role Carioca Viagens ERP",
+  "short_name": "Role ERP",
+  "description": "ERP SaaS premium para agencia e operadora de turismo.",
+  "start_url": "/admin",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "orientation": "portrait",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64",
+      "type": "image/x-icon"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" role="img" aria-label="Paisagem premium do Rio de Janeiro">
+  <rect width="1600" height="1200" fill="#0f172a"/>
+  <path d="M0 780 C260 620 360 720 540 610 C760 470 920 600 1110 470 C1260 370 1430 410 1600 300 L1600 1200 L0 1200 Z" fill="#0f766e"/>
+  <path d="M0 870 C210 760 390 840 610 735 C840 625 1030 700 1240 590 C1390 510 1500 530 1600 470 L1600 1200 L0 1200 Z" fill="#155e75"/>
+  <path d="M0 990 C300 850 520 1010 820 860 C1090 725 1310 810 1600 690 L1600 1200 L0 1200 Z" fill="#111827"/>
+  <circle cx="1240" cy="250" r="100" fill="#d4af37" opacity=".85"/>
+  <path d="M720 500 C760 430 810 420 845 500 L885 600 L680 600 Z" fill="#f8fafc" opacity=".82"/>
+  <path d="M845 500 C885 430 935 430 970 505 L1010 600 L805 600 Z" fill="#e2e8f0" opacity=".74"/>
+  <path d="M0 1055 C250 990 480 1070 730 1010 C1010 945 1280 1020 1600 910 L1600 1200 L0 1200 Z" fill="#f8fafc" opacity=".2"/>
+</svg>

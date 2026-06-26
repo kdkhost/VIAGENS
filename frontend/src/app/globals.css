@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #17202a;
+  --muted: #64748b;
+  --brand: #0f766e;
+  --gold: #d4af37;
+  --public-header-offset: 7.45rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  letter-spacing: 0;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+}
+
+html {
+  overflow-x: hidden;
+  scroll-padding-top: var(--public-header-offset);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+main,
+header,
+footer,
+section {
+  max-width: 100%;
+}
+
+.public-header-bar,
+.hero-photo > div,
+footer > div {
+  min-width: 0;
+}
+
+.public-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.public-site-header {
+  position: fixed !important;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 1000;
+}
+
+.public-with-fixed-header {
+  padding-top: var(--public-header-offset);
+}
+
+.public-hero-offset {
+  padding-top: calc(var(--public-header-offset) + 1.75rem);
+}
+
+.public-band {
+  width: 100%;
+  max-width: 100%;
+}
+
+.public-band-surface {
+  background: var(--background);
+}
+
+.public-band-dark {
+  background: #020617;
+}
+
+.public-footer {
+  background:
+    linear-gradient(135deg, rgba(15, 118, 110, 0.24), transparent 38rem),
+    #020617;
+}
+
+.footer-top {
+  align-items: start;
+}
+
+.public-section {
+  min-width: 0;
+}
+
+.public-brand {
+  max-width: min(58vw, 18rem);
+}
+
+.public-brand-text {
+  display: block;
+}
+
+.public-quote-button {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.public-hero-actions > a {
+  flex: 1 1 12rem;
+  min-height: 3rem;
+}
+
+.glass {
+  width: 100%;
+  max-width: 100%;
+}
+
+.public-search-row {
+  width: 100%;
+  max-width: 100%;
+}
+
+.hero-photo {
+  background-image:
+    linear-gradient(90deg, rgba(5, 15, 23, 0.82), rgba(5, 15, 23, 0.32)),
+    var(--hero-image);
+  background-position: center;
+  background-size: cover;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  backdrop-filter: blur(16px);
+}
+
+.public-nav-scroll {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 0.75rem;
+  scrollbar-width: none;
+}
+
+.public-nav-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.public-mobile-menu summary {
+  list-style: none;
+}
+
+.public-mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.public-menu-lines {
+  position: relative;
+  display: inline-block;
+  width: 1rem;
+  height: 0.12rem;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 -0.32rem 0 currentColor, 0 0.32rem 0 currentColor;
+}
+
+.public-mobile-panel {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.public-mobile-panel a {
+  overflow-wrap: anywhere;
+}
+
+.mobile-safe-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+@media (max-width: 767px) {
+  .hero-photo {
+    background-position: center;
+  }
+
+  .public-hero-title {
+    font-size: clamp(2.3rem, 13vw, 4rem);
+    line-height: 1.02;
+    overflow-wrap: anywhere;
+  }
+
+  .public-section {
+    padding-block: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --public-header-offset: 4.6rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .public-container {
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .public-brand {
+    max-width: calc(100vw - 8.75rem);
+  }
+
+  .public-brand-text {
+    font-size: 0.96rem;
+  }
+
+  .public-quote-button {
+    padding-inline: 0.75rem;
+  }
+
+  .public-hero-actions > a {
+    flex-basis: 100%;
+  }
+
+  .glass {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .public-brand {
+    max-width: calc(100vw - 8.25rem);
+  }
+
+  .public-brand-text {
+    font-size: 0.88rem;
+  }
+
+  .public-quote-button {
+    font-size: 0.82rem;
+    padding-inline: 0.65rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f172a;
+    --foreground: #f8fafc;
+    --muted: #cbd5e1;
+  }
+
+  .glass {
+    background: rgba(15, 23, 42, 0.78);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+}
