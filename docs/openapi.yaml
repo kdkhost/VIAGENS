@@ -1,0 +1,178 @@
+openapi: 3.1.0
+info:
+  title: Role Carioca Viagens ERP API
+  version: 1.0.0
+  description: API REST v1 com JWT para modulos do ERP de turismo.
+servers:
+  - url: http://127.0.0.1:8013/api/v1
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    StandardSuccess:
+      type: object
+      properties:
+        status: { type: string, example: success }
+        message: { type: string, example: Operacao realizada com sucesso. }
+        data: { type: object }
+    StandardError:
+      type: object
+      properties:
+        status: { type: string, example: error }
+        message: { type: string }
+        errors: { type: array, items: {} }
+    QuoteRequest:
+      type: object
+      required: [name, whatsapp, destination]
+      properties:
+        name: { type: string, example: Cliente Teste }
+        email: { type: string, format: email, example: cliente@example.com }
+        whatsapp: { type: string, example: "+55 (21) 99999-0000" }
+        destination: { type: string, example: Rio de Janeiro }
+        start_date: { type: string, format: date }
+        end_date: { type: string, format: date }
+        travelers: { type: integer, example: 2 }
+        budget: { type: string, example: "R$ 5.000,00" }
+        message: { type: string }
+paths:
+  /auth/login:
+    post:
+      security: []
+      summary: Autentica usuario e retorna JWT.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+      responses:
+        "200":
+          description: Token JWT emitido.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StandardSuccess" }
+  /me:
+    get:
+      summary: Retorna usuario autenticado.
+      responses:
+        "200": { description: Usuario autenticado }
+  /modules:
+    get:
+      summary: Lista modulos ativos do ERP.
+      responses:
+        "200": { description: Modulos carregados }
+  /public/orcamentos:
+    post:
+      security: []
+      summary: Recebe solicitacao publica de orcamento do site Next.js.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/QuoteRequest" }
+      responses:
+        "201":
+          description: Orcamento recebido com protocolo.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StandardSuccess" }
+  /cliente/recuperar-senha:
+    post:
+      security: []
+      summary: Gera link temporario para recuperacao de senha do cliente.
+      servers:
+        - url: http://127.0.0.1:8013
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: { type: string, format: email }
+      responses:
+        "200":
+          description: Link de recuperacao gerado ou resposta neutra.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StandardSuccess" }
+  /cliente/redefinir-senha:
+    post:
+      security: []
+      summary: Redefine senha do cliente com token temporario.
+      servers:
+        - url: http://127.0.0.1:8013
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, token, password, password_confirmation]
+              properties:
+                email: { type: string, format: email }
+                token: { type: string }
+                password: { type: string }
+                password_confirmation: { type: string }
+      responses:
+        "200":
+          description: Senha alterada.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StandardSuccess" }
+  /{module}:
+    get:
+      summary: Lista registros de um modulo.
+      parameters:
+        - name: module
+          in: path
+          required: true
+          schema: { type: string, example: pacotes }
+      responses:
+        "200": { description: Registros carregados }
+    post:
+      summary: Cria registro em modulo.
+      parameters:
+        - name: module
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: true }
+      responses:
+        "201": { description: Registro criado }
+  /{module}/{record}:
+    get:
+      summary: Exibe registro.
+      parameters:
+        - { name: module, in: path, required: true, schema: { type: string } }
+        - { name: record, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200": { description: Registro carregado }
+    put:
+      summary: Atualiza registro.
+      parameters:
+        - { name: module, in: path, required: true, schema: { type: string } }
+        - { name: record, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200": { description: Registro atualizado }
+    delete:
+      summary: Remove registro.
+      parameters:
+        - { name: module, in: path, required: true, schema: { type: string } }
+        - { name: record, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200": { description: Registro excluido }

@@ -1,0 +1,71 @@
+# Root-level gitignore
+
+# Environment files
+.env
+.env.local
+.env.*.local
+.env.aapanel
+.env.cpanel
+
+# Dependencies
+backend/vendor
+backend/node_modules
+frontend/node_modules
+
+# Build artifacts
+backend/public/build
+backend/public/hot
+frontend/.next
+frontend/out
+dist/*.zip
+dist/
+
+# Temporary files
+*.log
+*.tmp
+cache/*
+logs/*
+uploads/*
+!uploads/.gitkeep
+
+# Storage
+backend/storage/*.key
+backend/storage/logs/*
+!backend/storage/logs/.gitkeep
+backend/storage/framework/cache/*
+!backend/storage/framework/cache/.gitkeep
+backend/storage/framework/sessions/*
+!backend/storage/framework/sessions/.gitkeep
+backend/storage/framework/views/*
+!backend/storage/framework/views/.gitkeep
+backend/storage/app/private/*
+!backend/storage/app/private/.gitkeep
+backend/storage/app/public/*
+!backend/storage/app/public/.gitkeep
+
+# IDE and editor
+.idea
+.vscode
+.fleet
+.nova
+.zed
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+backend/database/database.sqlite
+backend/database/*.sqlite-shm
+backend/database/*.sqlite-wal
+*.sql.backup
+
+# Graphify cache
+graphify-out/cache/
+
+# Composer and npm lock files (optional; uncomment if needed)
+# composer.lock
+# package-lock.json
